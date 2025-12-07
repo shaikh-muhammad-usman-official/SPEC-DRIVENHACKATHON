@@ -1,0 +1,189 @@
+/**
+ * Cyber Neon Theme for Physical AI & Humanoid Robotics
+ * Primary: Electric Cyan #00D4FF
+ * Accent: Electric Purple #8A2BE2
+ * Background: Rich Black #0A0A0A
+ */
+
+/* Light mode - Cyber Neon colors */
+
+:root {
+  --ifm-color-primary: #ff6a00;
+  --ifm-color-primary-dark: #eb6600;
+  --ifm-color-primary-darker: #df7700;
+  --ifm-color-primary-darkest: #b85f00;
+  --ifm-color-primary-light: #ff811a;
+  --ifm-color-primary-lighter: #ff7e2e;
+  --ifm-color-primary-lightest: #ffb35c;
+
+  /* Accent purple */
+  --ifm-color-secondary: #e2b12b;
+  --ifm-color-secondary-dark: #caba26;
+  --ifm-color-secondary-darker: #beac23;
+  --ifm-color-secondary-darkest: #9d921d;
+  --ifm-color-secondary-light: #fadc30;
+  --ifm-color-secondary-lighter: #ffe042;
+  --ifm-color-secondary-lightest: #ffdb65;
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(1, 1, 12, 0.1);
+
+  /* Neon glow effects */
+  --neon-glow-cyan: 0 0 5px var(--ifm-color-primary), 0 0 10px var(--ifm-color-primary), 0 0 20px var(--ifm-color-primary);
+  --neon-glow-purple: 0 0 5px var(--ifm-color-secondary), 0 0 10px var(--ifm-color-secondary), 0 0 20px var(--ifm-color-secondary);
+
+  /* Text glow variables for hover effects */
+  --text-glow-blur: 4px;
+  --neon-blue: var(--ifm-color-primary);
+  --neon-purple: var(--ifm-color-secondary);
+  --neon-pink: #ff6f00; /* optional accent */
+}
+
+/* Dark mode - Full Cyber Neon experience */
+[data-theme='dark'] {
+  --ifm-background-color: #0A0A0A;
+  --ifm-background-surface-color: #1A1A1A;
+  --ifm-color-content: #FFFFFF;
+
+  --ifm-color-primary: #ffcc00;
+  --ifm-color-primary-dark: #ebb800;
+  --ifm-color-primary-darker: #dfc500;
+  --ifm-color-primary-darkest: #b8b500;
+  --ifm-color-primary-light: #ffd91a;
+  --ifm-color-primary-lighter: #ffce2e;
+  --ifm-color-primary-lightest: #ffd65c;
+
+  --ifm-color-secondary: #e2562b;
+  --ifm-color-secondary-dark: #ca5726;
+  --ifm-color-secondary-darker: #be4c23;
+  --ifm-color-secondary-darkest: #9d2c1d;
+  --ifm-color-secondary-light: #fa6d30;
+  --ifm-color-secondary-lighter: #ff7142;
+  --ifm-color-secondary-lightest: #ff8e65;
+
+  --docusaurus-highlighted-code-line-bg: rgba(15, 0, 4, 0.2);
+  --ifm-navbar-background-color: #0A0A0A;
+  --ifm-footer-background-color: #0A0A0A;
+}
+
+/* --- Navbar --- */
+.navbar {
+  background: linear-gradient(90deg, #0A0A0A 0%, #1A1A1A 100%);
+  border-bottom: 2px solid var(--ifm-color-primary);
+  box-shadow: 0 2px 20px rgba(0, 6, 7, 0.3);
+}
+
+.navbar__title {
+  color: var(--ifm-color-primary) !important;
+  font-weight: bold;
+  text-shadow: var(--neon-glow-cyan);
+}
+
+.navbar__link {
+  color: var(--neon-blue) !important;
+  text-shadow: 0 0 var(--text-glow-blur) var(--neon-blue);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  font-weight: 500;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: #fff !important;
+  text-shadow: 0 0 4px var(--neon-purple), 0 0 8px var(--neon-purple);
+}
+
+/* --- Course Page / Cards / Main Content --- */
+.card, .menu, .alert, .theme-doc-markdown a {
+  transition: all 0.3s ease;
+}
+
+.card:hover, .menu .menu__link:hover {
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 10px rgba(255, 238, 82, 0.5);
+}
+
+.theme-doc-markdown a {
+  color: var(--neon-blue);
+}
+
+.theme-doc-markdown a:hover {
+  color: var(--neon-purple);
+  text-decoration: underline;
+  text-shadow: 0 0 2px var(--neon-purple);
+}
+
+/* Neon buttons */
+.button--primary {
+  background: linear-gradient(135deg, #ff6600 0%, #e2c02b 100%);
+  border: none;
+  box-shadow: var(--neon-glow-cyan);
+  transition: all 0.3s ease;
+}
+
+.button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px #ff1900, 0 0 30px #ff9d00, 0 0 40px #ffd500;
+}
+
+/* --- Algolia Searchbox --- */
+.DocSearch-Button {
+  background: transparent !important;
+  border: 1px solid var(--neon-blue) !important;
+  box-shadow: 0 0 3px var(--neon-blue);
+}
+
+.DocSearch-Button:hover {
+  box-shadow: 0 0 8px var(--neon-purple);
+}
+
+.navbar__item.navbar__link[aria-label="Search"] {
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar__item.navbar__link[aria-label="Search"] .DocSearch-Button-Placeholder,
+.navbar__item.navbar__link[aria-label="Search"] .DocSearch-Button-Keys {
+  display: none !important;
+}
+
+.DocSearch-Button-Container {
+  width: auto !important;
+}
+
+.DocSearch-Search-Icon {
+  margin-right: 0 !important;
+}
+
+
+.DocSearch-Button-Container {
+  width: auto !important; /* Adjust container */
+}
+
+.DocSearch-Search-Icon {
+  margin-right: 0 !important; /* Remove margin next to icon */
+}
+/* Cyber animations */
+@keyframes neon-pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255, 136, 0, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgb(255, 81, 0), 0 0 30px rgba(255, 145, 0, 0.8);
+  }
+}
+
+h1 {
+  animation: neon-pulse 3s ;
+  color: var(--ifm-color-primary);
+}
+
+/* Responsive cyber elements */
+@media (max-width: 996px) {
+  .navbar {
+    border-bottom: 1px solid var(--ifm-color-primary);
+  }
+}
